@@ -37,19 +37,6 @@ const HeroBanner = () => {
   return (
     <section className="relative text-center py-24 px-6 bg-gradient-to-br from-green-100 via-green-200 to-green-100 overflow-hidden rounded-b-3xl">
 
-      {/* Grand Opening Badge */}
-      {/* <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-green-900 font-bold px-6 py-2 rounded-full shadow-lg animate-bounce z-20">
-        Grand Opening – 11 March 
-      </div> */}
-
-      {/* Flower Rain */}
-      {/* <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="flower flower1">🌸</div>
-        <div className="flower flower2">🌼</div>
-        <div className="flower flower3">🌺</div>
-        <div className="flower flower4">🌹</div>
-      </div> */}
-
       <div className="relative max-w-4xl mx-auto z-10">
 
         <h1 className="whitespace-nowrap overflow-hidden text-ellipsis text-[clamp(1.75rem,6vw,3.5rem)] font-extrabold text-green-900 mb-6 tracking-tight leading-tight drop-shadow-xl">
@@ -69,7 +56,7 @@ const HeroBanner = () => {
             onClick={() => navigate(heroData.buttonLink)}
             className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg font-semibold rounded-full shadow-md transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_25px_rgba(34,197,94,0.5)]"
           >
-            {heroData.buttonText} 🛒
+            {heroData.buttonText} 
           </button>
         </Link>
       </div>

@@ -41,6 +41,10 @@ const CheckoutPage = () => {
   const discount = Number(location.state?.discount) || 0;
   const finalAmount = Number(location.state?.finalAmount) || Number(totalAmount);
 
+  const MIN_ORDER_AMOUNT = 200;
+  const isBelowMinimum = Number(finalAmount) < MIN_ORDER_AMOUNT;
+
+
   // ── Local state ────────────────────────────────────────────────────────────
   const [addresses, setAddresses] = useState([]);
   const [selectedAddressId, setSelectedAddressId] = useState(null);
@@ -99,6 +103,7 @@ const CheckoutPage = () => {
     };
     fetchProfile();
   }, [user]);
+
 
   // ── Sync form when address selection changes ────────────────────────────────
   useEffect(() => {
@@ -184,6 +189,7 @@ const CheckoutPage = () => {
     return addr;
   };
 
+  
   // ══════════════════════════════════════════════════════════════════════════════
   // ONLINE PAYMENT – Razorpay integration
   // ══════════════════════════════════════════════════════════════════════════════
@@ -255,6 +261,7 @@ const CheckoutPage = () => {
           }
         },
 
+        
         // ── Payment failed callback ─────────────────────────────────────────
         onPaymentFailed: (response) => {
           console.error("[Razorpay] Payment failed:", response.error);
@@ -463,35 +470,52 @@ const CheckoutPage = () => {
             </div>
 
           {/* ── Submit button ────────────────────────────────────────────── */}
-          <button
-            type="submit"
-            disabled={
-              isProcessing ||
-              items.length === 0 ||
-              (!addingNewAddress && !selectedAddressId) ||
-              (paymentMethod === "ONLINE" && !rzpLoaded)
-            }
-            className={`w-full py-3 rounded-lg font-semibold text-white transition disabled:opacity-60 disabled:cursor-not-allowed ${paymentMethod === "ONLINE"
-                ? "bg-blue-600 hover:bg-blue-700"
-                : "bg-green-600 hover:bg-green-700"
-              }`}
-          >
-            {isProcessing ? (
-              <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="white" strokeWidth="4" />
-                  <path className="opacity-75" fill="white" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z" />
-                </svg>
-                {paymentMethod === "ONLINE" ? "Opening Payment..." : "Placing Order..."}
-              </span>
-            ) : addingNewAddress ? (
-              "Save & Place Order"
-            ) : paymentMethod === "ONLINE" ? (
-              `Pay ₹${Number(finalAmount).toFixed(2)} Online`
-            ) : (
-              "Place Order (COD)"
-            )}
-          </button>
+      {/* ── Submit button ────────────────────────────────────────────── */}
+
+{/* ✅ Minimum order message */}
+{isBelowMinimum && (
+  <p className="text-sm text-red-600 text-center font-medium">
+  We are sorry to say! but Minimum order amount is ₹{MIN_ORDER_AMOUNT}. Please add more items to continue.
+  </p>
+)}
+
+<button
+  type="submit"
+  disabled={
+    isProcessing ||
+    items.length === 0 ||
+    isBelowMinimum ||   // ✅ IMPORTANT
+    (!addingNewAddress && !selectedAddressId) ||
+    (paymentMethod === "ONLINE" && !rzpLoaded)
+  }
+  className={`w-full py-3 rounded-lg font-semibold text-white transition disabled:opacity-60 disabled:cursor-not-allowed ${
+    paymentMethod === "ONLINE"
+      ? "bg-blue-600 hover:bg-blue-700"
+      : "bg-green-600 hover:bg-green-700"
+  }`}
+>
+  {isProcessing ? (
+    <span className="flex items-center justify-center gap-2">
+      <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="white" strokeWidth="4" />
+        <path
+          className="opacity-75"
+          fill="white"
+          d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z"
+        />
+      </svg>
+      {paymentMethod === "ONLINE" ? "Opening Payment..." : "Placing Order..."}
+    </span>
+  ) : isBelowMinimum ? (
+    `Minimum order ₹${MIN_ORDER_AMOUNT} required`
+  ) : addingNewAddress ? (
+    "Save & Place Order"
+  ) : paymentMethod === "ONLINE" ? (
+    `Pay ₹${Number(finalAmount).toFixed(2)} Online`
+  ) : (
+    "Place Order (COD)"
+  )}
+</button>
 
           {/* Security note for online */}
           {paymentMethod === "ONLINE" && (

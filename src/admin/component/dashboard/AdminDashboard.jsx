@@ -4,6 +4,7 @@ import { MdInventory } from "react-icons/md";
 import { motion } from "framer-motion";
 import dayjs from "dayjs";
 import AdminOrderDetails from "../../pages/Orders/AdminOrderDetails";
+import { useRef } from "react";
 
 import {
   getTotalProducts,
@@ -20,7 +21,14 @@ const AdminDashboard = () => {
   const [orders, setOrders] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
 
+  const audioRef = useRef(null);
+  const [lastOrderId, setLastOrderId] = useState(null);
+
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const handleClose = () => setSelectedOrder(null);
+
+  
+
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -58,10 +66,61 @@ const AdminDashboard = () => {
     fetchDashboardData();
   }, []);
 
+ 
+
+
+
+useEffect(() => {
+  const interval = setInterval(async () => {
+    try {
+      const res = await getFilteredOrders({ range: "today" });
+      const latestOrders = res?.orders || [];
+
+      if (latestOrders.length > 0) {
+        const newestOrder = latestOrders[0]?._id;
+
+       if (lastOrderId !== null && newestOrder !== lastOrderId){
+          
+          // 🔔 SOUND (fix)
+          if (soundEnabled && audioRef.current) {
+            audioRef.current.currentTime = 0;
+
+            audioRef.current.play().catch((err) => {
+              console.log("Sound blocked:", err);
+            });
+          }
+
+          // 🔥 Notification
+          alert("🛒 New Order Received!");
+        }
+
+        setLastOrderId(newestOrder);
+        setOrders(latestOrders);
+      }
+    } catch (err) {
+      console.error("Notification check failed:", err);
+    }
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, [lastOrderId, soundEnabled]); // 👈 IMPORTANT
+
+
+useEffect(() => {
+  audioRef.current = new Audio(
+    "https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"
+  );
+  audioRef.current.loop = false;
+}, []);
+
+
+
   return (
+
+    
     <main className="p-4 bg-gray-50 min-h-screen">
       <h1 className="text-2xl font-bold text-gray-800 mb-6">
-        Grocery Admin Dashboard
+        Shanu Mart  Dashboard
       </h1>
 
       {/* Dashboard Cards */}

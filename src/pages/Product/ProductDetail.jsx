@@ -13,7 +13,7 @@ import {
 // import { addItem } from "../../features/cart/cartSlice"; // no longer needed
 import axios from "../../utils/Axios";
 import { useCartActions } from "../../hooks/useCartActions"; // NEW
-
+import { FaUndo, FaMoneyBillWave, FaTruck } from "react-icons/fa";
 const tabs = ["Description", "Variants", "Reviews"];
 
 const ProductDetail = () => {
@@ -259,6 +259,7 @@ const ProductDetail = () => {
               </div>
             )}
 
+
             <button
               className={`flex items-center justify-center gap-2 mt-6 w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition ${activeVariant.stockQty === 0 || cartLoading ? "opacity-50 cursor-not-allowed" : ""
                 }`}
@@ -270,6 +271,43 @@ const ProductDetail = () => {
           </div>
         </div>
       </div>
+
+   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+  {/* Easy Return */}
+  <div className="flex items-center gap-3 bg-white border border-gray-200 px-4 py-3 rounded-xl shadow-sm hover:shadow-md transition">
+    <div className="p-2 rounded-full bg-green-100">
+      <FaUndo className="text-green-600 text-lg" />
+    </div>
+    <div>
+      <p className="text-gray-800 font-semibold text-sm">1 Day Easy Return</p>
+      <p className="text-gray-500 text-xs">No questions asked</p>
+    </div>
+  </div>
+
+  {/* Cash on Delivery */}
+  <div className="flex items-center gap-3 bg-white border border-gray-200 px-4 py-3 rounded-xl shadow-sm hover:shadow-md transition">
+    <div className="p-2 rounded-full bg-blue-100">
+      <FaMoneyBillWave className="text-blue-600 text-lg" />
+    </div>
+    <div>
+      <p className="text-gray-800 font-semibold text-sm">Cash on Delivery</p>
+      <p className="text-gray-500 text-xs">Pay at your doorstep</p>
+    </div>
+  </div>
+
+  {/* Fast Delivery */}
+  <div className="flex items-center gap-3 bg-white border border-gray-200 px-4 py-3 rounded-xl shadow-sm hover:shadow-md transition">
+    <div className="p-2 rounded-full bg-orange-100">
+      <FaTruck className="text-orange-600 text-lg" />
+    </div>
+    <div>
+      <p className="text-gray-800 font-semibold text-sm">Fast Delivery</p>
+      <p className="text-gray-500 text-xs">Within 24 hours</p>
+    </div>
+  </div>
+
+</div>
 
       {/* --- Tabs Section --- */}
       <div className="bg-white rounded-xl shadow-md p-6 mb-8">
@@ -380,7 +418,7 @@ const ProductDetail = () => {
       {/* --- Related Products Section --- */}
       
       <section aria-label="Related products">
-        <h2 className="text-2xl font-extrabold mb-4">You may also like</h2>
+        <h2 className="text-2xl font-extrabold mb-4">Handpicked for You</h2>
         {relatedProducts.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {relatedProducts.map((prod) => (

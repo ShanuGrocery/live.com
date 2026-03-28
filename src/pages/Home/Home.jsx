@@ -60,7 +60,7 @@ const Home = () => {
    useEffect(() => {
     const savedPosition = sessionStorage.getItem("scrollPosition");
 
-    if (savedPosition) {
+    if (savedPosition) { 
       window.scrollTo({
         top: parseInt(savedPosition),
         behavior: "smooth",

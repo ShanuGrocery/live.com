@@ -15,7 +15,7 @@ const AdminProducts = () => {
   const limit = 20; // Default limit per page
   const [sortField, setSortField] = useState('createdAt');
   const [sortOrder, setSortOrder] = useState(-1);
-
+  const [tempSearch, setTempSearch] = useState('');
   // Fetch admin products whenever page, search, or sorting changes
   useEffect(() => {
     fetchProducts();
@@ -34,6 +34,8 @@ const AdminProducts = () => {
           sortOrder,
         },
       });
+
+   
 
       if (response.data && response.data.success) {
         setProducts(response.data.products);
@@ -71,6 +73,11 @@ const AdminProducts = () => {
     }
   };
 
+
+const handleSearch = () => {
+  setPage(1);
+  setSearchTerm(tempSearch);
+};
   // Mobile View: Render products as cards
   const renderMobileView = () => {
     return (
@@ -285,6 +292,25 @@ const AdminProducts = () => {
         </NavLink>
       </div>
 
+<div className="flex gap-3 flex-wrap items-center">
+  {/* Search Input */}
+  <input
+    type="text"
+    placeholder="Search product..."
+    value={tempSearch}
+    onChange={(e) => setTempSearch(e.target.value)}
+    className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+
+  {/* Search Button */}
+  <button
+    onClick={handleSearch}
+    className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+  >
+    Search
+  </button>
+</div>
+
       {loading ? (
         <div className="text-center text-gray-500">Loading products...</div>
       ) : (
@@ -475,25 +501,46 @@ const AdminProducts = () => {
       )}
       
       {/* Pagination Controls */}
-      <div className="mt-4 flex items-center justify-between">
-        <button
-          disabled={page <= 1}
-          onClick={() => handlePageChange(page - 1)}
-          className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50"
-        >
-          Previous
-        </button>
-        <span>
-          Page {pagination.page} of {pagination.totalPages}
-        </span>
-        <button
-          disabled={page >= pagination.totalPages}
-          onClick={() => handlePageChange(page + 1)}
-          className="px-4 py-2 bg-gray-300 rounded disabled:opacity-50"
-        >
-          Next
-        </button>
-      </div>
+     {/* Pagination Controls */}
+<div className="mt-6 flex justify-center items-center gap-2 flex-wrap">
+
+  {/* Previous Button */}
+  <button
+    disabled={page <= 1}
+    onClick={() => handlePageChange(page - 1)}
+    className="px-3 py-2 border rounded bg-white hover:bg-gray-100 disabled:opacity-50"
+  >
+    ❮
+  </button>
+
+  {/* Page Numbers */}
+  {[...Array(pagination.totalPages || 1)].map((_, index) => {
+    const pageNumber = index + 1;
+    return (
+      <button
+        key={pageNumber}
+        onClick={() => handlePageChange(pageNumber)}
+        className={`px-3 py-1 rounded border text-sm font-medium transition
+          ${page === pageNumber
+            ? "bg-blue-600 text-white border-blue-600"
+            : "bg-white text-gray-700 hover:bg-gray-100"
+          }`}
+      >
+        {pageNumber}
+      </button>
+    );
+  })}
+
+  {/* Next Button */}
+  <button
+    disabled={page >= pagination.totalPages}
+    onClick={() => handlePageChange(page + 1)}
+    className="px-3 py-2 border rounded bg-white hover:bg-gray-100 disabled:opacity-50"
+  >
+    ❯
+  </button>
+
+</div>
     </div>
   );
 };
