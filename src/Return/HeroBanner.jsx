@@ -1,38 +1,17 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Slide } from "react-awesome-reveal";
 import { Link, useNavigate } from "react-router-dom";
-import confetti from "canvas-confetti";
 
 const heroData = {
   title: "Welcome to Shanu-Mart",
   subtitle:
-    " Grand Opening Today! Discover fresh groceries, daily deals, and quick delivery — all at your doorstep!",
+    "Discover fresh groceries, daily deals, and quick delivery — all at your doorstep!",
   buttonText: "Start Shopping",
   buttonLink: "",
 };
 
 const HeroBanner = () => {
   const navigate = useNavigate();
-
-  // Confetti effect
-  useEffect(() => {
-    const duration = 4000;
-    const animationEnd = Date.now() + duration;
-
-    const interval = setInterval(() => {
-      if (Date.now() > animationEnd) {
-        return clearInterval(interval);
-      }
-
-      confetti({
-        particleCount: 8,
-        spread: 80,
-        origin: { y: 0.6 },
-      });
-    }, 200);
-
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section className="relative text-center py-24 px-6 bg-gradient-to-br from-green-100 via-green-200 to-green-100 overflow-hidden rounded-b-3xl">
@@ -61,7 +40,7 @@ const HeroBanner = () => {
         </Link>
       </div>
 
-      {/* CSS inside component */}
+      {/* CSS */}
       <style>
         {`
         .flower {
