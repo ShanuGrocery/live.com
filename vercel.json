@@ -1,20 +1,9 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    },
-    {
-      "source": "/files/(.*)",
-      "destination": "/files/$1"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
-    },
+  "redirects": [
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "https://jdinfotechsolutions.in/$1",
+      "permanent": true
     }
   ]
 }
